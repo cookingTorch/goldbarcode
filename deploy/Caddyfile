@@ -1,0 +1,6 @@
+﻿# 인터넷 공개용 HTTPS 리버스 프록시 (Caddy). 도메인은 본인 것으로 바꾸고 DNS A 레코드를 서버 IP로 지정한다.
+# Caddy 가 Let's Encrypt 인증서를 자동 발급/갱신한다.
+gold.example.com {
+	encode gzip
+	reverse_proxy 127.0.0.1:8080
+}

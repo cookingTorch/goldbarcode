@@ -1,0 +1,19 @@
+﻿[Unit]
+Description=GoldBarcode server
+After=network.target
+
+[Service]
+User=goldbarcode
+WorkingDirectory=/opt/goldbarcode/server
+Environment=GOLDBARCODE_DB=/var/lib/goldbarcode/goldbarcode.db
+# 첫 실행 때만 관리자 초기 비밀번호가 필요하면 /etc/goldbarcode.env 에 GOLDBARCODE_ADMIN_PASSWORD=... 를 적는다 (끝나면 지울 것)
+EnvironmentFile=-/etc/goldbarcode.env
+ExecStart=/opt/goldbarcode/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8080 --proxy-headers
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/goldbarcode
+
+[Install]
+WantedBy=multi-user.target
